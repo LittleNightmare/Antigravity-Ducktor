@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ducktor: why"
+  short_description: "讲刚才那一步能学到什么"
+policy:
+  allow_implicit_invocation: false

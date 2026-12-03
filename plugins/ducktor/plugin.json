@@ -1,0 +1,18 @@
+{
+  "name": "ducktor",
+  "displayName": "Ducktor",
+  "version": "0.2.5",
+  "description": "Research mentor plugin built on HKUSTDial/Ducktor & Supervisor-Skills: /duck-* workflows, decision tracing, notebook logging, and evidence guardrails.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "LittleNightmare",
+    "url": "https://github.com/LittleNightmare"
+  },
+  "homepage": "https://github.com/HKUSTDial/Ducktor",
+  "repository": "https://github.com/LittleNightmare/Antigravity-Ducktor",
+  "suggestedPrompts": [
+    "/duck",
+    "/duck on",
+    "/duck-review"
+  ]
+}

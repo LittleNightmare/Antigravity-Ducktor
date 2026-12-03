@@ -1,0 +1,7 @@
+{
+  "checkpoint": true,
+  "dshCompat": false,
+  "extraCardsDirs": [
+    "/path/to/extra/cards"
+  ]
+}

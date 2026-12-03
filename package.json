@@ -1,0 +1,24 @@
+{
+  "name": "antigravity-ducktor",
+  "version": "0.2.5",
+  "private": false,
+  "type": "module",
+  "description": "Antigravity native plugin adapter for HKUSTDial/Ducktor — AI research mentor workflows, decision tracing, and evidence guardrails.",
+  "author": "LittleNightmare",
+  "homepage": "https://github.com/LittleNightmare/Antigravity-Ducktor#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LittleNightmare/Antigravity-Ducktor.git"
+  },
+  "license": "MIT AND CC-BY-NC-SA-4.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/sync-duck.mjs --check",
+    "sync": "node scripts/sync-duck.mjs",
+    "mount": "node scripts/mount.mjs",
+    "unmount": "node scripts/unmount.mjs"
+  }
+}

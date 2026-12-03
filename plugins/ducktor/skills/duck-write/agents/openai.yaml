@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ducktor: write"
+  short_description: "写正文"
+policy:
+  allow_implicit_invocation: false

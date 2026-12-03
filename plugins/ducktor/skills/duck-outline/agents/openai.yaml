@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ducktor: outline"
+  short_description: "理清论文逻辑"
+policy:
+  allow_implicit_invocation: false

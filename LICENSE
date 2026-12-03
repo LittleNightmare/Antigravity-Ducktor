@@ -1,0 +1,22 @@
+# Licensing
+
+This repository packages the Antigravity native plugin adapter together with synced content from [HKUSTDial/Ducktor](https://github.com/HKUSTDial/Ducktor) and [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills), using a split-directory license:
+
+- **Adapter code and tooling — MIT License** (`LICENSES/MIT.txt`):
+  - `plugins/ducktor/plugin.json`
+  - `plugins/ducktor/hooks.json`
+  - `plugins/ducktor/bin/agy-hook.js`
+  - `plugins/ducktor/bin/duck.js` (MIT from `HKUSTDial/Ducktor`)
+  - `scripts/`
+  - `tests/`
+  - `package.json`, `config.example.json`
+
+- **Research mentor skills, rules, experience cards, and handbook — CC BY-NC-SA 4.0** (`LICENSES/CC-BY-NC-SA-4.0.txt`):
+  - `plugins/ducktor/skills/`
+  - `plugins/ducktor/duck-rules/`
+  - `plugins/ducktor/cards/`
+  - `plugins/ducktor/handbook/`
+  - `plugins/ducktor/library/` (from `HKUSTDial/Supervisor-Skills`)
+  - `README.md`, `README.zh-CN.md`, `plugins/ducktor/README.md` (contain descriptions adapted from `HKUSTDial/Ducktor`)
+
+Non-commercial use, attribution, and ShareAlike requirements apply to all CC BY-NC-SA 4.0 materials. See `LICENSES/MIT.txt` and `LICENSES/CC-BY-NC-SA-4.0.txt` for full license texts.

@@ -1,0 +1,32 @@
+{
+  "ducktor-session": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node bin/agy-hook.js session-start",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node bin/agy-hook.js pre-invocation",
+        "timeout": 10
+      }
+    ]
+  },
+  "ducktor-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|write_file|write_to_file|edit_file|replace_file_content|multi_replace_file_content|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node bin/agy-hook.js pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

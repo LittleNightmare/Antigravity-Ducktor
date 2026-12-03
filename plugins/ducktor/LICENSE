@@ -1,0 +1,6 @@
+# Licensing
+
+This Antigravity plugin bundle combines MIT-licensed adapter/hook code with CC BY-NC-SA 4.0 research mentoring materials from [HKUSTDial/Ducktor](https://github.com/HKUSTDial/Ducktor) and [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills):
+
+- **MIT License** (`LICENSES/MIT.txt`): `plugin.json`, `hooks.json`, `bin/agy-hook.js`, `bin/duck.js`
+- **CC BY-NC-SA 4.0** (`LICENSES/CC-BY-NC-SA-4.0.txt`): `skills/`, `duck-rules/`, `cards/`, `handbook/`, `library/`, `README.md`
