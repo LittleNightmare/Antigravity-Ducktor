@@ -38,9 +38,36 @@
 
 ## 安装方式
 
-### 方式 A：按项目动态挂载（推荐）
+### 方式 A：全局安装（推荐）
 
-仅将 Ducktor 挂载到需要启用它的科研项目：
+只需安装一次，即可在任意科研项目中使用（通过 `agy` CLI）：
+
+1. **通过 GitHub 链接一行直装**：
+
+```bash
+agy plugin install https://github.com/LittleNightmare/Antigravity-Ducktor/tree/main/plugins/ducktor
+```
+
+2. **从本地克隆安装**：
+
+```bash
+git clone https://github.com/LittleNightmare/Antigravity-Ducktor.git
+cd Antigravity-Ducktor
+agy plugin install ./plugins/ducktor
+```
+
+或直接将 `plugins/ducktor/` 复制到 `~/.gemini/config/plugins/ducktor/`。
+
+- **全局安装后，无关项目会受影响吗？** 不会。只要项目的 `.duck/config.md` 中没有配置 `开关：on`（或 `quiet`），Ducktor 默认保持**休眠（`idle`）**状态：不会附加导师讲解、不触发编辑检查点、不会主动创建 `.duck/` 文件、`PreInvocation` 零额外 token 开销，仅在 `SessionStart` 时注入约 400 字的简短休眠说明（`idle.md`），随时可用 `/duck on` 按项目开启。
+- 如需全局卸载：
+
+```bash
+agy plugin uninstall ducktor
+```
+
+### 方式 B：按项目隔离挂载（无关项目彻底零痕迹）
+
+如果你希望在非科研项目中做到 0 命令、0 Hook 进程、0 token 占用，可以仅将 Ducktor 挂载到指定科研项目：
 
 ```bash
 git clone https://github.com/LittleNightmare/Antigravity-Ducktor.git
@@ -58,21 +85,11 @@ node scripts/mount.mjs /path/to/your-research-project
 node scripts/unmount.mjs /path/to/your-research-project
 ```
 
-### 方式 B：全局安装（所有项目可用）
-
-如果你希望在所有 Antigravity 工作区中默认启用 Ducktor：
-
-```bash
-agy plugin install ./plugins/ducktor
-```
-
-或直接将 `plugins/ducktor/` 复制到 `~/.gemini/config/plugins/ducktor/`。
-
 ---
 
 ## 快速开始
 
-1. 在 Antigravity 中打开已挂载的项目（新建一个会话）。
+1. 在 Antigravity 中打开你的项目（新建一个会话）。
 2. 发送 `/duck` 查看全部 14 条命令，确认 Ducktor 已就绪（默认处于未开启状态，需按项目开启）。
 3. 发送 `/duck on`（或 `/duck quiet`）在 `.duck/config.md` 中开启陪伴式指导；发送 `/duck off` 可切回按需调用模式。
 

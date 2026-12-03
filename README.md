@@ -38,9 +38,36 @@ Native **Google Antigravity** (Antigravity 2.0 / IDE / `agy` CLI) plugin adapter
 
 ## Installation
 
-### Mode A: Per-project dynamic mount (Recommended)
+### Mode A: Global install (Recommended)
 
-Mount Ducktor only into the specific research projects where you want it active:
+Install once and use Ducktor in any research workspace (via `agy` CLI):
+
+1. **One-line install from GitHub**:
+
+```bash
+agy plugin install https://github.com/LittleNightmare/Antigravity-Ducktor/tree/main/plugins/ducktor
+```
+
+2. **Install from a local clone**:
+
+```bash
+git clone https://github.com/LittleNightmare/Antigravity-Ducktor.git
+cd Antigravity-Ducktor
+agy plugin install ./plugins/ducktor
+```
+
+Or copy `plugins/ducktor/` directly to `~/.gemini/config/plugins/ducktor/`.
+
+- **What happens in unrelated projects?** Under global install, Ducktor stays **dormant (`idle`)** by default in every workspace whose `.duck/config.md` does not set `Switch: on` / `开关：on` (or `quiet`). It adds no mentor commentary, triggers no edit checkpoints, creates no `.duck/` files, and incurs zero per-turn `PreInvocation` token overhead—only a brief ~400-char `idle.md` note at `SessionStart` so `/duck` is ready whenever you decide to enable it in a project.
+- To remove globally later:
+
+```bash
+agy plugin uninstall ducktor
+```
+
+### Mode B: Per-project isolated mount (Zero presence in unrelated projects)
+
+If you want 0 commands, 0 hooks, and 0 tokens in unrelated workspaces, mount Ducktor only into specific research projects:
 
 ```bash
 git clone https://github.com/LittleNightmare/Antigravity-Ducktor.git
@@ -58,21 +85,11 @@ node scripts/mount.mjs /path/to/your-research-project
 node scripts/unmount.mjs /path/to/your-research-project
 ```
 
-### Mode B: Global install (All projects)
-
-If you prefer having Ducktor available in every Antigravity workspace:
-
-```bash
-agy plugin install ./plugins/ducktor
-```
-
-Or copy `plugins/ducktor/` directly to `~/.gemini/config/plugins/ducktor/`.
-
 ---
 
 ## Quick Start
 
-1. Open a mounted project in Antigravity (start a new conversation).
+1. Open your project in Antigravity (start a new conversation).
 2. Run `/duck` to list all 14 commands and verify Ducktor is ready (inactive by default until enabled per project).
 3. Run `/duck on` (or `/duck quiet`) to enable companion mentoring in `.duck/config.md`. Run `/duck off` to return to on-demand command mode.
 
