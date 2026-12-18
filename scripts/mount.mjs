@@ -33,6 +33,15 @@ function addGitExclude(project) {
   return true;
 }
 
+function readPluginVersion(dir) {
+  try {
+    const parsed = JSON.parse(readFileSync(join(dir, 'plugin.json'), 'utf8'));
+    return typeof parsed?.version === 'string' && parsed.version.trim() ? parsed.version.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function mountProject(targetDir, options = {}) {
   const { track = false, pluginSrc = PLUGIN_SRC } = options;
   const project = resolve(targetDir);
@@ -44,12 +53,15 @@ export function mountProject(targetDir, options = {}) {
   }
 
   const dest = join(project, '.agents', 'plugins', 'ducktor');
+  const updated = existsSync(dest);
+  const previousVersion = updated ? readPluginVersion(dest) : null;
+  const version = readPluginVersion(pluginSrc);
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dirname(dest), { recursive: true });
   cpSync(pluginSrc, dest, { recursive: true });
 
   const excludedInGit = track ? false : addGitExclude(project);
-  return { project, dest, excludedInGit };
+  return { project, dest, excludedInGit, updated, previousVersion, version };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
@@ -70,5 +82,19 @@ if (isMain) {
     process.exit(1);
   }
   const res = mountProject(target, { track });
-  console.log(`Mounted ducktor at ${res.dest}${res.excludedInGit ? ' (added to .git/info/exclude)' : ''}`);
+  let summary;
+  if (res.updated) {
+    if (res.previousVersion && res.version && res.previousVersion !== res.version) {
+      summary = `Updated ducktor (${res.previousVersion} -> ${res.version}) at ${res.dest}`;
+    } else if (res.version) {
+      summary = `Updated ducktor (${res.version}) at ${res.dest}`;
+    } else {
+      summary = `Updated ducktor at ${res.dest}`;
+    }
+  } else if (res.version) {
+    summary = `Mounted ducktor (${res.version}) at ${res.dest}`;
+  } else {
+    summary = `Mounted ducktor at ${res.dest}`;
+  }
+  console.log(`${summary}${res.excludedInGit ? ' (added to .git/info/exclude)' : ''}`);
 }

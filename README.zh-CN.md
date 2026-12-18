@@ -85,6 +85,20 @@ node scripts/mount.mjs /path/to/your-research-project
 node scripts/unmount.mjs /path/to/your-research-project
 ```
 
+### 更新与重复安装
+
+- **全局安装更新（方式 A）**：先卸载旧版，再重新执行一行直装：
+
+```bash
+agy plugin uninstall ducktor
+agy plugin install https://github.com/LittleNightmare/Antigravity-Ducktor/tree/main/plugins/ducktor
+```
+
+  如果是从本地克隆安装，先 `git pull` 再执行 `agy plugin install ./plugins/ducktor`（或直接覆盖 `~/.gemini/config/plugins/ducktor/`）。
+- **按项目挂载更新（方式 B）**：在 `Antigravity-Ducktor` 仓库中执行 `git pull` 后，重新运行 `node scripts/mount.mjs /path/to/your-research-project` 即可幂等覆盖更新，不会重复写入 `.git/info/exclude`。
+- **数据安全**：更新或重装不会修改项目 `.duck/` 下的笔记、决策日志、配置、报告与自定义技能，也不会影响 `~/.config/antigravity-ducktor/config.json`。
+- **全局与项目挂载共存**：若同一项目同时存在全局安装和工作区挂载，Antigravity 会优先加载工作区版本（`.agents/plugins/ducktor/`）并静默忽略全局版本，不会重复触发 Hook。
+
 ---
 
 ## 快速开始

@@ -369,14 +369,27 @@ test('mountProject and unmountProject copy 14 skills + hooks, exclude in git, an
     mkdirSync(join(project, '.duck'), { recursive: true });
     writeFileSync(join(project, '.duck', 'notebook.md'), '- keep me\n', 'utf8');
 
+    const expectedVersion = JSON.parse(readFileSync(join(PLUGIN_ROOT, 'plugin.json'), 'utf8')).version;
     const mounted = mountProject(project);
     assert.ok(existsSync(join(mounted.dest, 'plugin.json')));
     assert.ok(existsSync(join(mounted.dest, 'hooks.json')));
     assert.ok(existsSync(join(mounted.dest, 'skills', 'duck', 'SKILL.md')));
     assert.equal(mounted.excludedInGit, true);
+    assert.equal(mounted.updated, false);
+    assert.equal(mounted.previousVersion, null);
+    assert.equal(mounted.version, expectedVersion);
 
     const excludeText = readFileSync(join(project, '.git', 'info', 'exclude'), 'utf8');
     assert.match(excludeText, /\.agents\/plugins\/ducktor\//);
+
+    writeFileSync(join(mounted.dest, 'plugin.json'), JSON.stringify({ name: 'ducktor', version: '0.2.5' }), 'utf8');
+    const remounted = mountProject(project);
+    assert.equal(remounted.updated, true);
+    assert.equal(remounted.previousVersion, '0.2.5');
+    assert.equal(remounted.version, mounted.version);
+    assert.equal(remounted.excludedInGit, false);
+    const excludeAfterRemount = readFileSync(join(project, '.git', 'info', 'exclude'), 'utf8');
+    assert.equal(excludeAfterRemount.match(/\.agents\/plugins\/ducktor\//g)?.length, 1);
 
     const unmounted = unmountProject(project);
     assert.equal(unmounted.removed, true);

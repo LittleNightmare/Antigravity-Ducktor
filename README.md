@@ -85,6 +85,20 @@ node scripts/mount.mjs /path/to/your-research-project
 node scripts/unmount.mjs /path/to/your-research-project
 ```
 
+### Updating & Reinstalling
+
+- **Updating a global install (Mode A)**: uninstall the old version and reinstall via the one-line command:
+
+```bash
+agy plugin uninstall ducktor
+agy plugin install https://github.com/LittleNightmare/Antigravity-Ducktor/tree/main/plugins/ducktor
+```
+
+  If installed from a local clone, run `git pull` first and then re-run `agy plugin install ./plugins/ducktor` (or copy `plugins/ducktor/` over `~/.gemini/config/plugins/ducktor/`).
+- **Updating a per-project mount (Mode B)**: run `git pull` in the `Antigravity-Ducktor` repository, then re-run `node scripts/mount.mjs /path/to/your-research-project`. Re-running is idempotent (replaces the mounted plugin in place) and will not duplicate the entry in `.git/info/exclude`.
+- **Data safety**: updating or reinstalling never touches your project's `.duck/` notebook, decisions, config, reports, or custom skills, nor `~/.config/antigravity-ducktor/config.json`.
+- **Global + per-project coexistence**: if both a global install and a workspace mount exist for the same project, Antigravity prefers the workspace copy (`.agents/plugins/ducktor/`) and silently ignores the global one, so hooks never run twice.
+
 ---
 
 ## Quick Start
