@@ -1,7 +1,7 @@
 {
   "name": "ducktor",
   "displayName": "Ducktor",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Research mentor plugin built on HKUSTDial/Ducktor & Supervisor-Skills: /duck-* workflows, decision tracing, notebook logging, and evidence guardrails.",
   "logo": "assets/logo.png",
   "author": {
