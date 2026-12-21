@@ -17,6 +17,6 @@ This repository packages the Antigravity native plugin adapter together with syn
   - `plugins/ducktor/cards/`
   - `plugins/ducktor/handbook/`
   - `plugins/ducktor/library/` (from `HKUSTDial/Supervisor-Skills`)
-  - `README.md`, `README.zh-CN.md`, `plugins/ducktor/README.md` (contain descriptions adapted from `HKUSTDial/Ducktor`)
+  - `README.md`, `README.en.md`, `plugins/ducktor/README.md` (contain descriptions adapted from `HKUSTDial/Ducktor`)
 
 Non-commercial use, attribution, and ShareAlike requirements apply to all CC BY-NC-SA 4.0 materials. See `LICENSES/MIT.txt` and `LICENSES/CC-BY-NC-SA-4.0.txt` for full license texts.
