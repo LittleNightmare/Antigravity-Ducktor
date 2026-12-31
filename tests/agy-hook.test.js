@@ -229,6 +229,66 @@ test('pre-tool-use protects .duck/ logs from overwrite and shell redirects while
     }, env);
     assert.equal(allowPrefix.decision, 'allow');
 
+    const allowEditAppend = runHook('pre-tool-use', {
+      workspacePaths: [project],
+      toolCall: {
+        name: 'edit_file',
+        args: {
+          Path: join(project, '.duck', 'notebook.md'),
+          Target: '- 11-26 existing entry\n',
+          Replacement: '- 11-26 existing entry\n- 11-26 edit append\n',
+        },
+      },
+    }, env);
+    assert.equal(allowEditAppend.decision, 'allow');
+
+    const askEditModify = runHook('pre-tool-use', {
+      workspacePaths: [project],
+      toolCall: {
+        name: 'edit_file',
+        args: {
+          Path: join(project, '.duck', 'notebook.md'),
+          Target: '- 11-26 existing entry',
+          Replacement: '- 11-26 rewritten entry',
+        },
+      },
+    }, env);
+    assert.equal(askEditModify.decision, 'ask');
+
+    const allowEditsArrayAppend = runHook('pre-tool-use', {
+      workspacePaths: [project],
+      toolCall: {
+        name: 'edit_file',
+        args: {
+          Path: join(project, '.duck', 'notebook.md'),
+          Edits: [
+            {
+              Target: '- 11-26 existing entry\n',
+              Replacement: '- 11-26 existing entry\n- 11-26 batch append\n',
+            },
+          ],
+        },
+      },
+    }, env);
+    assert.equal(allowEditsArrayAppend.decision, 'allow');
+
+    const askEditsArrayModify = runHook('pre-tool-use', {
+      workspacePaths: [project],
+      toolCall: {
+        name: 'edit_file',
+        args: {
+          Path: join(project, '.duck', 'notebook.md'),
+          Edits: [
+            {
+              Target: '- 11-26 existing entry',
+              Replacement: '- 11-26 batch rewritten entry',
+            },
+          ],
+        },
+      },
+    }, env);
+    assert.equal(askEditsArrayModify.decision, 'ask');
+
     const allowReport = runHook('pre-tool-use', {
       workspacePaths: [project],
       toolCall: {

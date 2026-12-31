@@ -330,15 +330,26 @@ function preservesPrefix(oldBuf, newText) {
 
 function editOnlyAppends(args, target, stat) {
   if (!stat || stat.size === 0) return true;
-  const oldStr = args.Target ?? args.TargetContent ?? args.old_string;
-  const newStr = args.Replacement ?? args.ReplacementContent ?? args.new_string;
   if (args.AllowMultiple || args.replace_all) return false;
-  if (typeof oldStr !== 'string' || !oldStr || typeof newStr !== 'string') return false;
+  const editList = Array.isArray(args.Edits)
+    ? args.Edits
+    : Array.isArray(args.edits)
+      ? args.edits
+      : Array.isArray(args.ReplacementChunks)
+        ? args.ReplacementChunks
+        : [args];
+  if (editList.length === 0) return false;
   const oldBuf = fs.readFileSync(target);
-  const text = oldBuf.toString('utf8');
-  const at = text.indexOf(oldStr);
-  if (at < 0 || text.indexOf(oldStr, at + 1) >= 0) return false;
-  const result = text.slice(0, at) + newStr + text.slice(at + oldStr.length);
+  let result = oldBuf.toString('utf8');
+  for (const e of editList) {
+    if (!e || e.AllowMultiple || e.replace_all) return false;
+    const oldStr = e.Target ?? e.TargetContent ?? e.old_string;
+    const newStr = e.Replacement ?? e.ReplacementContent ?? e.new_string;
+    if (typeof oldStr !== 'string' || !oldStr || typeof newStr !== 'string') return false;
+    const at = result.indexOf(oldStr);
+    if (at < 0 || result.indexOf(oldStr, at + 1) >= 0) return false;
+    result = result.slice(0, at) + newStr + result.slice(at + oldStr.length);
+  }
   return preservesPrefix(oldBuf, result);
 }
 
@@ -507,6 +518,10 @@ function checkDuckRecords(toolName, args, targetPath, project) {
     if (editOnlyAppends(args, target, stat)) {
       return { decision: 'allow', reason: 'Ducktor appends to its own log in .duck/' };
     }
+    return {
+      decision: 'ask',
+      reason: `.duck/${rel} keeps the student's earlier entries and this ${toolName} modifies existing lines instead of only appending.`,
+    };
   }
 
   return null;
